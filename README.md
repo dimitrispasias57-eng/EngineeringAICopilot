@@ -1,5 +1,7 @@
 # Engineering AI Copilot
 
+[One-page case study](career/copilot-case-study.pdf) · [Architecture and technical brief](career/engineering-brief.md) · [Demo and interface screenshots](career/presentation.md)
+
 Ask a question about electrical energy or cooling power. The copilot can return a cited passage, calculate constant-load electrical energy from stated inputs, or ask for missing measurements. Questions outside the supported rules receive “No supporting note found.” The implementation uses two local engineering notes, SQLite full-text search and deterministic calculation rules. It runs offline.
 
 From this directory, use Python 3 with SQLite FTS5 enabled.
