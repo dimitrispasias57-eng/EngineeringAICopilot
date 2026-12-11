@@ -1,5 +1,15 @@
 # Engineering AI Copilot
 
+[![Verify Copilot](https://github.com/dimitrispasias57-eng/EngineeringAICopilot/actions/workflows/test.yml/badge.svg)](https://github.com/dimitrispasias57-eng/EngineeringAICopilot/actions/workflows/test.yml) · [Try the deterministic assistant](https://dimitrispasias57-eng.github.io/EngineeringPortfolio/copilot.html) · [Recorded local-model walkthrough](https://dimitrispasias57-eng.github.io/EngineeringPortfolio/assets/copilot.mp4)
+
+![A cited energy calculation](career/calculated-energy.png)
+
+## Public evaluation
+
+On 20 additional questions frozen before execution, deterministic rules passed 15 and the local model passed 16. The two-note assistants passed 3/5 and 5/5 explanations, 2/5 and 2/5 calculations, 5/5 and 5/5 clarifications, and 5/5 and 4/5 unsupported cases respectively. The model gave a definition when asked to recommend a refrigerant. The scorer anticipated electricity readings in some ambiguous equipment descriptions where both engines requested clarification. These project-authored cases provide a separate evaluation, with no external human review. Reproduce both paths with `python compare_engines.py --suite public` after starting the local model. [Questions](public_cases.json) · [Every answer](public_results.json)
+
+The hosted assistant runs entirely in a browser worker. It uses deterministic retrieval and calculation, with two bundled MIT-licensed notes. No question is sent to an inference service. The native API and optional model are designed for loopback use. [Licence](LICENSE)
+
 [One-page case study](career/copilot-case-study.pdf) · [Architecture and technical brief](career/engineering-brief.md) · [Demo and interface screenshots](career/presentation.md)
 
 Ask a question about electrical energy or cooling power. The copilot can return a cited passage, calculate constant-load electrical energy from stated inputs, or ask for missing measurements. Questions outside the supported rules receive “No supporting note found.” The implementation uses two local engineering notes, SQLite full-text search and deterministic calculation rules. It runs offline.
