@@ -49,4 +49,6 @@ if __name__ == "__main__":
     parser.add_argument("--suite", choices=["comparison", "holdout", "routing", "public"], default="holdout")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    compare(args.output or Path(args.suite + "_results.json"), args.suite)
+    output = args.output or Path("runs") / (args.suite + "_results.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    compare(output, args.suite)

@@ -23,7 +23,11 @@ flowchart TD
 
 In model mode Qwen2.5-1.5B runs through llama.cpp on the local CPU. Its constrained output names a route. Python reads quantities from the **original question**, determines whether the stated power is thermal or electrical, and checks duration and COP as needed. A bare equipment rating can require clarification even if a number and unit are present. The selected note is returned as a passage from a bundled file. The report endpoint packages the question and result in Markdown. Each request is self-contained. To supply a missing value, repeat the original inputs along with the new measurement. [Model routing](../model_router.py) · [Calculator and rules](../copilot.py) · [HTTP interface](../api.py)
 
-## What changed in evaluation
+## December reliability study
+
+The interval interpreter now tracks the physical power basis, normalised kW and time, COP when applicable and the measurements provided. The two revised engines met the 90% supported-calculation target on the frozen fixture. Both gave correct numeric reports for 33 of the 36 supported calculations; three received clarification. The older rules declined every ordinary unsupported case, while the revised pair declined seven of eight. [Scoring and all five remaining misses](../evaluation_2026_12/RESULTS.md)
+
+## Earlier routing evaluation
 
 | Expected behavior on the 20-question routing set | Previous model workflow | Revised model workflow |
 |---|---:|---:|

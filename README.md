@@ -4,7 +4,13 @@
 
 ![A cited energy calculation](career/calculated-energy.png)
 
-## Public evaluation
+## December calculation evaluation
+
+On a separately prepared 70-request evaluation, both the rules path and the optional local model passed 65/70 overall and 33/36 supported calculations (91.7%). The released rules passed 17/36 calculations on the same set and the released local model passed 31/36. The fixture and candidate were frozen separately. This was an AI-assisted project assessment without external human validation. [Methods, tradeoffs and results](evaluation_2026_12/RESULTS.md) · [Candidate browser calculation](career/submeter-reading.png)
+
+A submeter measuring 850 W over three hours produces 2.55 kWh. A 2.4 kW pump nameplate alone may describe electrical input or shaft output, so the assistant asks for the basis. A zero-duration interval uses zero energy for finite power. [Shared interval schema and calculator](energy.py)
+
+## Earlier public evaluation
 
 On 20 additional questions frozen before execution, deterministic rules passed 15 and the local model passed 16. The two-note assistants passed 3/5 and 5/5 explanations, 2/5 and 2/5 calculations, 5/5 and 5/5 clarifications, and 5/5 and 4/5 unsupported cases respectively. The model gave a definition when asked to recommend a refrigerant. The scorer anticipated electricity readings in some ambiguous equipment descriptions where both engines requested clarification. These project-authored cases provide a separate evaluation, with no external human review. Reproduce both paths with `python compare_engines.py --suite public` after starting the local model. [Questions](public_cases.json) · [Every answer](public_results.json)
 
