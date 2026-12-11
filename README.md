@@ -74,3 +74,9 @@ To try the API, install its dependencies with `python -m pip install -r requirem
 ```
 
 The model engine requires the local llama.cpp server described above. Rules mode runs independently. For the API tests install `httpx2==2.18.1` in the same environment and run `python -m unittest -v`.
+
+## End-to-end verification
+
+Start the model server and API as above, then run `python verify_e2e.py`. Use `--url` to select an alternative loopback API port. The checker sends real HTTP requests and exercises local model inference. It checks the response action, expected value or missing information, citations, report download, source contents and the HTTP error for an invalid engine.
+
+The local portfolio build passed 15 unit and API tests in a fresh Python 3.12 environment. The live acceptance run passed all 20 rules questions and all 20 model questions from their respective regression suites. A separate report request returned 3 kWh for 28 kW of heat removed over 45 minutes at COP 7. Both sources linked from that report were retrievable over HTTP. These checks cover the bundled two-note demonstration.
