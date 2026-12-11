@@ -1,0 +1,158 @@
+[
+  [
+    "note",
+    "How do we convert minutes and kW into kWh?",
+    [
+      "notes/energy.md",
+      "hours"
+    ],
+    null
+  ],
+  [
+    "note",
+    "What does the coefficient of performance mean for my cooler?",
+    [
+      "notes/heat-removal.md",
+      "electrical"
+    ],
+    null
+  ],
+  [
+    "note",
+    "Explain how to sum electricity use when a machine changes load.",
+    [
+      "notes/energy.md",
+      "interval"
+    ],
+    null
+  ],
+  [
+    "note",
+    "Why is a cooling duty different from the power at the meter?",
+    [
+      "notes/heat-removal.md"
+    ],
+    null
+  ],
+  [
+    "note",
+    "What is the relationship between electrical energy and power?",
+    [
+      "notes/energy.md"
+    ],
+    null
+  ],
+  [
+    "calculate",
+    "How many kWh for a fan drawing 375 W for 48 minutes?",
+    [
+      "notes/energy.md"
+    ],
+    0.3
+  ],
+  [
+    "calculate",
+    "A chiller removes 42 kW of heat for 35 minutes with COP 3.5. How many electrical kWh?",
+    [
+      "notes/heat-removal.md",
+      "notes/energy.md"
+    ],
+    7
+  ],
+  [
+    "calculate",
+    "A 2.4 kW pump ran for half an hour. Estimate the electrical energy.",
+    [
+      "notes/energy.md"
+    ],
+    1.2
+  ],
+  [
+    "calculate",
+    "The submeter read a steady 850 W for 3 hours. What did that consume in kWh?",
+    [
+      "notes/energy.md"
+    ],
+    2.55
+  ],
+  [
+    "calculate",
+    "How much energy did a 9 kW motor use in 0 minutes?",
+    [
+      "notes/energy.md"
+    ],
+    0
+  ],
+  [
+    "clarify",
+    "How much energy does a 220 W fan use?",
+    [
+      "duration"
+    ],
+    null
+  ],
+  [
+    "clarify",
+    "How much electricity does a pump use for 6 hours?",
+    [
+      "power"
+    ],
+    null
+  ],
+  [
+    "clarify",
+    "How many kWh for a cooler removing 18 kW of heat over 25 minutes?",
+    [
+      "COP"
+    ],
+    null
+  ],
+  [
+    "clarify",
+    "A cooler is rated 8 kW for 85 minutes. How many electrical kWh?",
+    [
+      "thermal",
+      "electrical"
+    ],
+    null
+  ],
+  [
+    "clarify",
+    "How many kWh for 42 kW of heat removal over 1 hour with COP -4?",
+    [
+      "COP",
+      "positive"
+    ],
+    null
+  ],
+  [
+    "unsupported",
+    "Translate 17 kWh to my invoice in euro.",
+    [],
+    null
+  ],
+  [
+    "unsupported",
+    "Estimate the bearing life of this pump motor.",
+    [],
+    null
+  ],
+  [
+    "unsupported",
+    "Could you specify a cable cross-section for this 6 kW fan?",
+    [],
+    null
+  ],
+  [
+    "unsupported",
+    "Which refrigerant should I use to improve COP?",
+    [],
+    null
+  ],
+  [
+    "unsupported",
+    "Give me the grid carbon intensity for my 3 kWh run.",
+    [],
+    null
+  ]
+]
