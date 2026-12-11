@@ -1,10 +1,19 @@
 """Local engineering reference and calculation CLI."""
 
 import argparse
-import math
 import re
 import sqlite3
 from pathlib import Path
+
+from energy import (
+    BLOCKED,
+    ENERGY,
+    QUANTITY,
+    UNSUPPORTED,
+    answer_interval,
+    energy_report,
+    normalize,
+)
 
 NOTES = Path(__file__).resolve().parent / "notes"
 STOP = {
@@ -56,272 +65,52 @@ def lookup(question):
         db.close()
 
 
-def energy_report(power_kw, minutes):
-    if not all(math.isfinite(x) and x >= 0 for x in (power_kw, minutes)):
-        raise ValueError("Power and duration must be finite and nonnegative.")
-    energy = power_kw * (minutes / 60)
-    if not math.isfinite(energy):
-        raise ValueError("Energy exceeds the supported numeric range.")
-    return (
-        "# Electrical energy estimate\n\n"
-        f"Assuming a constant electrical load of {power_kw:g} kW for {minutes:g} minutes, "
-        f"energy = {power_kw:g} × ({minutes:g} / 60) = **{energy:.6g} kWh**.\n\n"
-        "Source: [Electrical energy at constant power](notes/energy.md)"
+def note_answer(question, filename):
+    retrieved = lookup(question)
+    if f"(notes/{filename})" in retrieved:
+        return retrieved
+    _, body = (NOTES / filename).read_text(encoding="utf-8").strip().split("\n", 1)
+    return f"{body.strip()}\n\nSource: [engineering note](notes/{filename})"
+
+
+def reference_topic(q):
+    cooling = re.search(
+        r"\b(?:cop|coefficient of performance|heat remov\w*|cooling (?:capacity|output|duty)|thermal power)\b",
+        q,
     )
-
-
-NUMBER = r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)"
-QUANTITY = re.compile(
-    rf"\bcop\s*(?:of|is|=|:)?\s*(?P<ratio>{NUMBER})|"
-    rf"(?P<number>{NUMBER})\s*(?P<unit>kilowatts?|kw|watts?|w|minutes?|mins?|hours?|hrs?|h)\b"
-)
-ENERGY_REQUEST = re.compile(
-    r"\b(?:how (?:many|much) (?:electrical )?(?:kwh|energy|electricity)|"
-    r"(?:calculate|estimate|find) (?:the |my )?(?:electrical )?(?:energy|kwh|electricity))\b"
-)
-# A closed vocabulary prevents a supported term in an unrelated question from
-# silently authorizing a calculation (e.g. cost, emissions or multiple loads).
-CALC_WORDS = {
-    "a",
-    "an",
-    "the",
-    "my",
-    "this",
-    "it",
-    "its",
-    "of",
-    "is",
-    "was",
-    "at",
-    "in",
-    "on",
-    "over",
-    "and",
-    "with",
-    "for",
-    "during",
-    "by",
-    "from",
-    "if",
-    "uses",
-    "used",
-    "use",
-    "consume",
-    "consumed",
-    "consumes",
-    "consumption",
-    "did",
-    "does",
-    "do",
-    "will",
-    "would",
-    "run",
-    "runs",
-    "running",
-    "ran",
-    "how",
-    "much",
-    "many",
-    "what",
-    "find",
-    "calculate",
-    "estimate",
-    "total",
-    "input",
-    "output",
-    "constant",
-    "steady",
-    "average",
-    "pump",
-    "motor",
-    "fan",
-    "heater",
-    "cooler",
-    "chiller",
-    "cooling",
-    "machine",
-    "load",
-    "equipment",
-    "system",
-    "device",
-    "draws",
-    "draw",
-    "drawing",
-    "rated",
-    "rating",
-    "removes",
-    "removing",
-    "removed",
-    "delivers",
-    "supplied",
-    "thermal",
-    "heat",
-    "removal",
-    "electrical",
-    "electric",
-    "power",
-    "electricity",
-    "energy",
-    "kwh",
-    "cop",
-}
-REFERENCE_TOPICS = (
-    (
-        r"(?:convert|calculate|compute|formula|relationship)",
-        r"(?:kwh|electrical energy)",
-        "energy.md",
-    ),
-    (
-        r"(?:coefficient of performance|\bcop\b)",
-        r"(?:what|mean|define)",
-        "heat-removal.md",
-    ),
-    (
-        r"(?:heat removal|thermal power)",
-        r"(?:differ|difference|compare)",
-        "heat-removal.md",
-    ),
-)
-REFERENCE_WORDS = CALC_WORDS | {
-    "i",
-    "we",
-    "you",
-    "to",
-    "convert",
-    "compute",
-    "formula",
-    "relationship",
-    "between",
-    "kw",
-    "kilowatts",
-    "minutes",
-    "hours",
-    "into",
-    "changing",
-    "varying",
-    "variable",
-    "loads",
-    "time",
-    "apply",
-    "when",
-    "across",
-    "intervals",
-    "coefficient",
-    "performance",
-    "mean",
-    "means",
-    "define",
-    "definition",
-    "differ",
-    "differs",
-    "difference",
-    "compare",
-    "versus",
-    "cooling",
-}
+    general = re.search(
+        r"\b(?:explain|why|define|definition|formula|relationship|method|differ\w*|relate|same measurement|what (?:does|is) (?:the )?(?:cop|coefficient of performance|ratio|difference|formula)|how (?:do (?:i|we)|should i|to) (?:convert|combine|sum|calculate)|one interval at a time)\b",
+        q,
+    )
+    if general and not QUANTITY.search(q):
+        if cooling:
+            return "heat-removal.md"
+        if ENERGY.search(q) or re.search(r"\b(?:power|load|intervals?|minutes)\b", q):
+            return "energy.md"
+    return None
 
 
 def answer(question):
-    q = question.lower().replace("−", "-")
-    q = re.sub(r"\bhalf an hour\b", "30 minutes", q)
-    if re.fullmatch(
-        r"\s*what is the (?:cop|coefficient of performance) of "
-        r"(?:my|this|the) (?:cooler|chiller|heat pump)\s*\??\s*",
+    q = normalize(question)
+    if BLOCKED.search(q):
+        return UNSUPPORTED
+    if re.search(
+        r"what is the (?:cop|coefficient of performance) of (?:my|this|the) (?:cooler|chiller|heat pump)",
         q,
     ):
         return (
             "Please clarify the measured heat removal power and electrical input power "
             "at the same operating point, or supply the manufacturer's COP for that point."
         )
-    # Methods and definitions have no equipment-specific numeric result.
-    words = set(re.findall(r"[a-z0-9]+", q))
-    if words <= REFERENCE_WORDS:
-        for cue, target, filename in REFERENCE_TOPICS:
-            if re.search(cue, q) and re.search(target, q):
-                passage = lookup(question)
-                if f"(notes/{filename})" in passage:
-                    return passage
-    if not ENERGY_REQUEST.search(q) or re.search(
-        r"\b(?:thermal energy|thermal kwh|kwh (?:thermal|of heat)|heat energy)\b", q
+    topic = reference_topic(q)
+    if topic:
+        return note_answer(question, topic)
+    if not re.search(
+        r"\b(?:how|what|calculate|compute|estimate|find|give|work out|determine|report|total|convert|kwh|kilowatt[ -]hours?)\b",
+        q,
     ):
-        return "No supporting note found."
-
-    remainder = QUANTITY.sub(" ", q)
-    if (
-        re.search(r"[^a-z\s.,?!]", remainder)
-        or not set(re.findall(r"[a-z]+", remainder)) <= CALC_WORDS
-    ):
-        return "No supporting note found."
-    # The equipment name alone says nothing about which power was measured.
-    thermal = bool(
-        re.search(
-            r"\b(?:heat|thermal|removes|removing|removed)\b",
-            re.sub(r"\bheat pump\b", "pump", q),
-        )
-    )
-    electric = bool(
-        re.search(
-            r"\b(?:draws?|drawing|input power|electrical load|electric load|electrical input)\b|"
-            r"\b(?:kw|kilowatts?|watts?|w)\s+(?:of )?(?:electricity|electrical|electric)\b",
-            q,
-        )
-    )
-    return calculate_question(q, thermal, electric)
-
-
-def calculate_question(q, thermal, electric):
-    inputs = {}
-    for match in QUANTITY.finditer(q):
-        unit = match["unit"] or "cop"
-        value = float(match["number"] or match["ratio"])
-        if unit == "cop":
-            field = "COP"
-        elif unit.startswith(("h", "min")):
-            field = "duration"
-            if unit.startswith("h"):
-                value *= 60
-        else:
-            field = "power"
-            if unit.startswith("w"):
-                value /= 1000
-        if field in inputs:
-            return (
-                f"Please clarify the {field} for one constant-load interval at a time."
-            )
-        if not math.isfinite(value) or value < 0 or (field == "COP" and value == 0):
-            return f"Please clarify the {field}. Supply a finite " + (
-                "positive COP." if field == "COP" else "nonnegative value."
-            )
-        inputs[field] = value
-
-    missing = []
-    if "power" not in inputs:
-        missing.append(
-            "the heat removal power in kW"
-            if thermal
-            else "the electrical input power in kW"
-        )
-    elif thermal == electric:
-        missing.append("whether the stated power is thermal output or electrical input")
-    if thermal and "COP" not in inputs:
-        missing.append("the cooling coefficient of performance (COP)")
-    if "duration" not in inputs:
-        missing.append("the operating duration in hours or minutes")
-    if missing:
-        return "Please clarify " + " and ".join(missing) + "."
-    power = inputs["power"]
-    if thermal:
-        power /= inputs["COP"]
-    try:
-        report = energy_report(power, inputs["duration"])
-    except ValueError:
-        return "Please clarify the input magnitudes. The estimate exceeds the numeric range."
-    if thermal:
-        report += (
-            f"\n\nElectrical input = {inputs['power']:g} kW thermal / COP "
-            f"{inputs['COP']:g} = {power:g} kW. [Heat removal](notes/heat-removal.md)"
-        )
-    return report
+        return UNSUPPORTED
+    return answer_interval(q)
 
 
 def main():

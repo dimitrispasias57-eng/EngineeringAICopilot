@@ -5,7 +5,8 @@ import re
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from copilot import NOTES, QUANTITY, calculate_question
+from copilot import answer, note_answer
+from energy import BLOCKED, ENERGY, QUANTITY, UNSUPPORTED, answer_interval, normalize
 
 ROUTES = {
     "energy_note": "Explain power, electrical energy, time conversion, or summing varying loads.",
@@ -91,45 +92,31 @@ def resolve_route(q, proposal):
 
 def model_answer(question):
     proposal = choose_route(question)
-    q = question.lower().replace("−", "-")
+    q = normalize(question)
+    if BLOCKED.search(q):
+        return proposal, UNSUPPORTED
+    # Validated explicit requests take precedence over a probabilistic proposal.
+    result = answer(question)
+    if result != UNSUPPORTED:
+        return proposal, result
     route = resolve_route(q, proposal)
-    # A model suggestion cannot turn an unsupported engineering quantity into kWh.
-    outside = re.search(
-        r"\b(?:cost|tariff|price|pay|euros?|dollars?|carbon|co2|emissions?|"
-        r"save|savings|safe|safety|size|thickness|probability|fail\w*|breaker|"
-        r"diameter|bearing|vibration|pressure|voltage|amperage)\b",
-        q,
-    )
-    if outside:
-        result = "No supporting note found."
-    elif route in NOTE_FILES:
-        filename = NOTE_FILES[route]
-        _, body = (NOTES / filename).read_text(encoding="utf-8").split("\n", 1)
-        result = f"{body.strip()}\n\nSource: [engineering note](notes/{filename})"
-    elif route == "unsupported":
-        result = "No supporting note found."
-    else:
-        q = re.sub(r"\bhalf an hour\b", "30 minutes", q)
-        # Reject unconsumed digits instead of partially reading a range, an
-        # unsupported unit, or a more complicated load schedule.
-        if not re.search(r"\b(?:electricity|kwh|energy|consumption|meter)\b", q):
-            result = "No supporting note found."
-        elif re.search(r"[\d%/]", QUANTITY.sub(" ", q)):
-            result = "Please clarify the power and duration for one constant-load interval, with units."
-        else:
-            # A bare equipment rating does not establish which power was measured.
-            thermal = bool(
-                re.search(
-                    r"\b(?:thermal|heat removal|of heat|cooling (?:duty|output|capacity))\b",
-                    q,
-                )
-            )
-            electric = bool(
-                re.search(
-                    r"\b(?:draws?|drawing|drew|pulls?|pulled|electrical (?:load|draw)|"
-                    r"input power|input of|electric(?:al)? input of)\b",
-                    q,
-                )
-            )
-            result = calculate_question(q, thermal, electric)
-    return proposal, result
+    if (
+        route in NOTE_FILES
+        and not QUANTITY.search(q)
+        and re.search(
+            r"\b(?:explain|why|formula|define|meaning|method|differ\w*|relate|how do|same measurement)\b",
+            q,
+        )
+        and re.search(
+            r"\b(?:energy|electricity|input power|cooling|heat|load|cop|performance|kwh)\b",
+            q,
+        )
+    ):
+        return proposal, note_answer(question, NOTE_FILES[route])
+    if route in {
+        "electrical_meter",
+        "cooling_meter",
+        "unknown_rating",
+    } and ENERGY.search(q):
+        return proposal, answer_interval(q)
+    return proposal, UNSUPPORTED
