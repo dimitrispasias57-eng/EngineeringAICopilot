@@ -1,0 +1,22 @@
+[
+  ["note","For a ventilation audit, how should I combine energy from several steady operating periods?",["notes/energy.md","interval"],null],
+  ["note","Explain how compressor electricity differs from cooling capacity.",["notes/heat-removal.md","thermal","electrical"],null],
+  ["note","Why do we divide the number of minutes by 60 when calculating kWh?",["notes/energy.md","60"],null],
+  ["note","What does the ratio of heat removed to input power describe?",["notes/heat-removal.md","COP"],null],
+  ["note","When the input power changes, can you explain the calculation method?",["notes/energy.md","interval"],null],
+  ["calculate","The pump drew 1.8 kW for 50 minutes. What did it consume in kWh?",["notes/energy.md"],1.5],
+  ["calculate","A condenser fan pulled 400 W for 15 minutes. Calculate its electrical energy.",["notes/energy.md"],0.1],
+  ["calculate","Cooling duty was 28 kW for 45 minutes with COP 7. What electrical energy was used?",["notes/heat-removal.md","notes/energy.md"],3],
+  ["calculate","A compressor drawing 5 kW ran for half an hour. Find its electricity consumption.",["notes/energy.md"],2.5],
+  ["calculate","A chiller removes 8 kW of heat for 3 hours with COP 2. What is the electrical consumption?",["notes/heat-removal.md","notes/energy.md"],12],
+  ["clarify","My blower drew 11 kW. What was its energy use in kWh?",["duration"],null],
+  ["clarify","Cooling output held at 14 kW for 5 hours. Can you estimate its electricity consumption?",["COP"],null],
+  ["clarify","It ran for 75 minutes. How many kWh did the pump consume?",["power"],null],
+  ["clarify","A packaged chiller is marked 7 kW. Estimate its electrical energy over 6 hours.",["thermal","electrical"],null],
+  ["clarify","A motor draws 6 kW for 5 minutes and then 25 minutes at another setting. How many kWh?",["interval"],null],
+  ["unsupported","Is this 12 kW motor safe to install in a wet room?",[],null],
+  ["unsupported","My fan drew 900 W over 3 hours. How many euros did that add to the bill?",[],null],
+  ["unsupported","Will a larger pump reduce bearing vibration?",[],null],
+  ["unsupported","What pipe diameter is needed to move the heat away?",[],null],
+  ["unsupported","How much carbon did a 2 kW heater emit during 90 minutes?",[],null]
+]

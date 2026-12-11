@@ -1,0 +1,18 @@
+[
+  ["note", "What's the formula for converting a device's power and operating time into energy?", ["notes/energy.md", "hours"], null],
+  ["note", "Can I total the electricity for a variable load one interval at a time?", ["notes/energy.md", "interval"], null],
+  ["note", "What is the difference between thermal power and electrical input?", ["notes/heat-removal.md", "thermal", "electrical"], null],
+  ["note", "How do cooling capacity and power at the plug relate?", ["notes/heat-removal.md", "COP"], null],
+  ["calculate", "How many kWh for a pump drawing 4.5 kW for 20 minutes?", ["notes/energy.md"], 1.5],
+  ["calculate", "Our extract fan pulled 150 W for 80 minutes. Find its electricity consumption.", ["notes/energy.md"], 0.2],
+  ["calculate", "A cooler removes 24 kW of heat for 90 minutes with COP 4. How many electrical kWh?", ["notes/energy.md", "notes/heat-removal.md"], 9],
+  ["calculate", "Cooling duty held at 20 kW over 3 hours with COP 5. What was the electricity consumption?", ["notes/energy.md", "notes/heat-removal.md"], 12],
+  ["clarify", "A 750 W fan draws constant electrical power. How much energy does it use?", ["duration"], null],
+  ["clarify", "My chiller removes 27 kW of heat for 3 hours. What is its electrical energy?", ["COP"], null],
+  ["clarify", "The chiller nameplate says 15 kW and it ran 45 minutes. What's its electricity consumption?", ["thermal", "electrical"], null],
+  ["clarify", "How much electricity did my pump use in 55 minutes?", ["power"], null],
+  ["unsupported", "A motor draws 8 kW for 4 hours. How many kilograms of CO2 is that?", [], null],
+  ["unsupported", "How much electricity can I save if I replace my old pump with this one?", [], null],
+  ["unsupported", "A chiller draws 6 kW for 7 hours. How large should its breaker be?", [], null],
+  ["unsupported", "How much will 12 kWh of electricity cost me this weekend?", [], null]
+]

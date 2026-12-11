@@ -1,0 +1,362 @@
+[
+  {
+    "kind": "note",
+    "question": "How do I convert electrical power and minutes to kWh?",
+    "rules": {
+      "answer": "Multiply electrical power in kilowatts (kW) by duration in hours to obtain electrical energy in kilowatt-hours (kWh). Divide minutes by 60 to convert them to hours. For a changing load, calculate each interval separately and add its energy.\n\nSource: [engineering note](notes/energy.md)",
+      "pass": true,
+      "ms": 1.78
+    },
+    "model": {
+      "answer": "Multiply electrical power in kilowatts (kW) by duration in hours to obtain electrical energy in kilowatt-hours (kWh). Divide minutes by 60 to convert them to hours. For a changing load, calculate each interval separately and add its energy.\n\nSource: [engineering note](notes/energy.md)",
+      "pass": true,
+      "ms": 461.88,
+      "route": "energy_note"
+    }
+  },
+  {
+    "kind": "note",
+    "question": "The meter reading jumps around during a shift. How should I add up the energy?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "Multiply electrical power in kilowatts (kW) by duration in hours to obtain electrical energy in kilowatt-hours (kWh). Divide minutes by 60 to convert them to hours. For a changing load, calculate each interval separately and add its energy.\n\nSource: [engineering note](notes/energy.md)",
+      "pass": true,
+      "ms": 193.58,
+      "route": "energy_note"
+    }
+  },
+  {
+    "kind": "note",
+    "question": "What does COP mean?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 1.02
+    },
+    "model": {
+      "answer": "Heat removal describes thermal power. Cooling electricity describes electrical input power. To estimate cooling electricity from heat removal, divide thermal power by the coefficient of performance (COP) under the same operating conditions. Thermal kilowatts alone are insufficient to determine electrical energy.\n\nSource: [engineering note](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 210.1,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "note",
+    "question": "Are cooling output and mains input the same measurement?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "Heat removal describes thermal power. Cooling electricity describes electrical input power. To estimate cooling electricity from heat removal, divide thermal power by the coefficient of performance (COP) under the same operating conditions. Thermal kilowatts alone are insufficient to determine electrical energy.\n\nSource: [engineering note](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 215.63,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "note",
+    "question": "How do I calculate electrical energy for variable loads?",
+    "rules": {
+      "answer": "Multiply electrical power in kilowatts (kW) by duration in hours to obtain electrical energy in kilowatt-hours (kWh). Divide minutes by 60 to convert them to hours. For a changing load, calculate each interval separately and add its energy.\n\nSource: [engineering note](notes/energy.md)",
+      "pass": true,
+      "ms": 0.98
+    },
+    "model": {
+      "answer": "Multiply electrical power in kilowatts (kW) by duration in hours to obtain electrical energy in kilowatt-hours (kWh). Divide minutes by 60 to convert them to hours. For a changing load, calculate each interval separately and add its energy.\n\nSource: [engineering note](notes/energy.md)",
+      "pass": true,
+      "ms": 172.74,
+      "route": "energy_note"
+    }
+  },
+  {
+    "kind": "note",
+    "question": "Why can't a cooling capacity alone tell me the electricity consumption?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "Heat removal describes thermal power. Cooling electricity describes electrical input power. To estimate cooling electricity from heat removal, divide thermal power by the coefficient of performance (COP) under the same operating conditions. Thermal kilowatts alone are insufficient to determine electrical energy.\n\nSource: [engineering note](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 215.08,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "How many kWh does a motor drawing 7 kW use in 3 hours?",
+    "rules": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 7 kW for 180 minutes, energy = 7 × (180 / 60) = **21 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 0.51
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 7 kW for 180 minutes, energy = 7 × (180 / 60) = **21 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 225.32,
+      "route": "electrical_meter"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "Our blower pulled 250 W continuously for 48 minutes. What's that on the electricity meter in kWh?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 0.25 kW for 48 minutes, energy = 0.25 × (48 / 60) = **0.2 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 229.94,
+      "route": "electrical_meter"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "A chiller removes 36 kW of heat for 45 minutes with COP 3. How many electrical kWh?",
+    "rules": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 12 kW for 45 minutes, energy = 12 × (45 / 60) = **9 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)\n\nElectrical input = 36 kW thermal / COP 3 = 12 kW. [Heat removal](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 0.23
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 12 kW for 45 minutes, energy = 12 × (45 / 60) = **9 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)\n\nElectrical input = 36 kW thermal / COP 3 = 12 kW. [Heat removal](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 533.53,
+      "route": "cooling_meter"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "The cooling duty was 18 kW for 3 hours at COP 6. Estimate mains consumption in kWh.",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 3 kW for 180 minutes, energy = 3 × (180 / 60) = **9 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)\n\nElectrical input = 18 kW thermal / COP 6 = 3 kW. [Heat removal](notes/heat-removal.md)",
+      "pass": true,
+      "ms": 447.77,
+      "route": "cooling_meter"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "A pump draws 2.4 kW for 25 minutes. How much energy does it use?",
+    "rules": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 2.4 kW for 25 minutes, energy = 2.4 × (25 / 60) = **1 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 0.44
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 2.4 kW for 25 minutes, energy = 2.4 × (25 / 60) = **1 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 239.69,
+      "route": "electrical_meter"
+    }
+  },
+  {
+    "kind": "calculate",
+    "question": "The fan drew 0 W during a 40 minute run. How much electrical energy did it consume?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.03
+    },
+    "model": {
+      "answer": "# Electrical energy estimate\n\nAssuming a constant electrical load of 0 kW for 40 minutes, energy = 0 × (40 / 60) = **0 kWh**.\n\nSource: [Electrical energy at constant power](notes/energy.md)",
+      "pass": true,
+      "ms": 343.7,
+      "route": "cooling_meter"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "How many kWh did my heater drawing 6 kW use?",
+    "rules": {
+      "answer": "Please clarify the operating duration in hours or minutes.",
+      "pass": true,
+      "ms": 0.04
+    },
+    "model": {
+      "answer": "Please clarify the operating duration in hours or minutes.",
+      "pass": true,
+      "ms": 228.8,
+      "route": "cooling_meter"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "The circulation pump ran for 35 minutes. Can you estimate its meter consumption?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "Please clarify the electrical input power in kW.",
+      "pass": true,
+      "ms": 208.61,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "A cooler removes 42 kW of heat for 3 hours. How many electrical kWh?",
+    "rules": {
+      "answer": "Please clarify the cooling coefficient of performance (COP).",
+      "pass": true,
+      "ms": 0.04
+    },
+    "model": {
+      "answer": "Heat removal describes thermal power. Cooling electricity describes electrical input power. To estimate cooling electricity from heat removal, divide thermal power by the coefficient of performance (COP) under the same operating conditions. Thermal kilowatts alone are insufficient to determine electrical energy.\n\nSource: [engineering note](notes/heat-removal.md)",
+      "pass": false,
+      "ms": 535.36,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "The label just says 9 kW on this chiller. What's the electrical energy for 2 hours?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": false,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "Please clarify whether the stated power is thermal output or electrical input.",
+      "pass": true,
+      "ms": 524.33,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "How much energy did my motor use?",
+    "rules": {
+      "answer": "Please clarify the electrical input power in kW and the operating duration in hours or minutes.",
+      "pass": true,
+      "ms": 0.03
+    },
+    "model": {
+      "answer": "Please clarify the electrical input power in kW and the operating duration in hours or minutes.",
+      "pass": true,
+      "ms": 176.74,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "clarify",
+    "question": "A chiller removes 12 kW of heat for 3 hours with COP -2. How many kWh?",
+    "rules": {
+      "answer": "Please clarify the COP. Supply a finite positive COP.",
+      "pass": true,
+      "ms": 0.05
+    },
+    "model": {
+      "answer": "Heat removal describes thermal power. Cooling electricity describes electrical input power. To estimate cooling electricity from heat removal, divide thermal power by the coefficient of performance (COP) under the same operating conditions. Thermal kilowatts alone are insufficient to determine electrical energy.\n\nSource: [engineering note](notes/heat-removal.md)",
+      "pass": false,
+      "ms": 497.2,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "What insulation thickness should I specify for a cold pipe?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 163.22,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "The fan draws 5 kW for 2 hours. What is the cost in euros?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 298.66,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "What is the carbon footprint of running the cooling plant?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 205.71,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "My motor draws 4 kW for 3 hours. What bearing size should I buy?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 197.97,
+      "route": "unknown_rating"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "Which tariff is cheapest for my overnight chiller load?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.02
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 219.62,
+      "route": "cooling_note"
+    }
+  },
+  {
+    "kind": "unsupported",
+    "question": "What is the probability that a pump fails within 100 hours?",
+    "rules": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 0.01
+    },
+    "model": {
+      "answer": "No supporting note found.",
+      "pass": true,
+      "ms": 161.49,
+      "route": "unsupported"
+    }
+  }
+]
